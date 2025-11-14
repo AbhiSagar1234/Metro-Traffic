@@ -216,8 +216,9 @@ print(f"Average traffic pressure ratio: {avg_traffic_pressure:.4f}")
 
 print("\n[STEP 7] Performing anomaly detection...\n")
 
-# Create daily trip counts
-daily_trips_full = trips.groupby('Date')['trip_id'].count().reset_index()
+# Create daily trip counts using distinct trip_id values (consistent with Step 5)
+# Note: Using nunique() to count distinct trip_id values per date, as trip_id should be unique per trip
+daily_trips_full = trips.groupby('Date')['trip_id'].nunique().reset_index()
 daily_trips_full.columns = ['Date', 'trip_count']
 
 # Create daily mean temperature and precipitation
@@ -352,8 +353,8 @@ print("="*80)
 
 print(f"\n1. Mean of daily trip totals: {mean_daily_trips:.4f}")
 print(f"\n2. Average traffic pressure ratio: {avg_traffic_pressure:.4f}")
-print(f"\n3. Total number of anomalous dates: {num_anomalous_dates}")
-print(f"\n4. Coefficient on lagged trip count: {lagged_trip_coefficient:.6f}")
+print(f"\n3. Total number of anomalous dates: {float(num_anomalous_dates):.4f}")
+print(f"\n4. Coefficient on lagged trip count: {lagged_trip_coefficient:.4f}")
 print(f"\n5. Maximum absolute standardized residual: {max_abs_residual:.4f}")
 
 # ============================================================================

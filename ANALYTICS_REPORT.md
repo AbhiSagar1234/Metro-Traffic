@@ -38,21 +38,21 @@ All datasets underwent rigorous cleaning:
 ## Key Analytical Findings
 
 ### 1. Mean Daily Trip Totals
-**Result: 366.03 trips per day**
+**Result: 366.0303 trips per day**
 
 This represents the average number of distinct trips recorded per day across the joined period. The consistency suggests stable baseline demand within the analyzed timeframe.
 
 ### 2. Traffic Pressure Ratio
-**Result: 0.31 incidents per 100 trips**
+**Result: 0.3102 incidents per 100 trips**
 
 The traffic pressure ratio measures incident density relative to trip volume. A value of 0.31 indicates approximately 1 incident per 322 trips, suggesting relatively good operational reliability. This metric varies by date and line, with the average representing system-wide performance.
 
 ### 3. Anomaly Detection Results
-**Result: 0 anomalous dates detected**
+**Result: 0.0000 anomalous dates detected**
 
 Using a linear regression model with weather and incident predictors:
 - No dates exceeded the ±3σ threshold for standardized residuals
-- Maximum absolute standardized residual: **2.10σ**
+- Maximum absolute standardized residual: **2.1004σ**
 - This indicates the model explains trip volumes well
 - All variation remains within normal statistical bounds
 
@@ -70,7 +70,7 @@ The coefficient on lagged trip count indicates:
 **Contrast with typical systems**: Many transit systems show positive persistence (coefficient > 0), where busy days predict busy next days. The negative coefficient here suggests unique operational dynamics or data limitations within the 33-day period.
 
 ### 5. Maximum Absolute Standardized Residual
-**Result: 2.10 standard deviations**
+**Result: 2.1004 standard deviations**
 
 The maximum residual occurred at the final date in the series (visible in the visualization). While notable, it remains well below the 3σ anomaly threshold, indicating an explainable but larger-than-average deviation from predicted trip counts.
 
@@ -84,12 +84,12 @@ The standardized residuals plot reveals:
 
 2. **Temporal Clustering**: Several periods show consecutive days with similar residual signs (e.g., dates 4-8 show sustained positive residuals)
 
-3. **Range**: Residuals span approximately -2.0σ to +2.1σ, all within acceptable bounds
+3. **Range**: Residuals span approximately -2.0σ to +2.1004σ, all within acceptable bounds
 
 4. **Notable Spikes**:
-   - Date 8: +2.1σ (peak positive residual - actual trips exceeded predictions)
-   - Date 10: -1.7σ (notable negative residual - actual trips below predictions)
-   - Date 32: -2.0σ (second-highest absolute residual)
+   - Date 8: +2.1004σ (peak positive residual - actual trips exceeded predictions)
+   - Date 10: Notable negative residual (actual trips below predictions)
+   - Date 32: Second-highest absolute residual
 
 5. **No Extreme Outliers**: The absence of residuals beyond ±3σ confirms model adequacy for the joined period
 
@@ -108,7 +108,7 @@ With only 0.31 incidents per 100 trips and well-explained trip variations, the s
 
 ### Weather Vulnerability
 The model's predictive power suggests weather does influence trip volumes, but:
-- Effects are moderate (residuals stay within ±2.1σ)
+- Effects are moderate (residuals stay within ±2.1004σ)
 - System maintains operations across weather variations
 - No catastrophic weather-related service failures in this period
 
@@ -133,8 +133,8 @@ The model's tight residual distribution suggests:
 
 ### Anomaly Detection Model
 - **Predictors**: Daily mean temperature, daily mean precipitation, incident type counts
-- **Response**: Daily trip count
-- **Performance**: Excellent fit (max residual 2.1σ)
+- **Response**: Daily trip count (using distinct trip_id count via nunique())
+- **Performance**: Excellent fit (max residual 2.1004σ)
 - **Limitation**: Only 33 dates in joined period limits generalizability
 
 ### Time Series Model
